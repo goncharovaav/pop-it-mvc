@@ -1,0 +1,13 @@
+<?php
+//Получаем значение явного указания типов
+declare(strict_types=1);
+
+try {
+   //Создаем объект приложения и запускаем его
+   $app = require_once __DIR__ . '/../core/bootstrap.php';
+   $app->run();
+} catch (\Throwable $exception) {
+   echo '<pre>';
+   print_r($exception);
+   echo '</pre>';
+}

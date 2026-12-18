@@ -1,5 +1,5 @@
 {
-    "name": "goncharovaav_github/pop-it-mvc",
+    "name": "goncharovaav/pop-it-mvc",
     "type": "project",
     "license": "MIT",
     "authors": [
@@ -8,8 +8,17 @@
         }
     ],
     "minimum-stability": "dev",
+    "prefer-stable": true,
     "require": {
-       "php": "^7.4 | ^8.0"
+       "php": "^7.4 | ^8.0",
+       "illuminate/database": "^8.0",
+       "illuminate/events": "^8.0",
+       "nikic/fast-route": "^1.4"
+    },
+    "config": {
+        "platform": {
+            "php": "8.0.30"
+        }
     },
     "autoload": {
         "psr-4": {

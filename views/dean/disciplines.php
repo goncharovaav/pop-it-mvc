@@ -1,3 +1,4 @@
+<?php $csrf = app()->auth::generateCSRF(); ?>
 <h2>Дисциплины</h2>
 <h3><?= $message ?? '' ?></h3>
 <table border="1" cellpadding="5">
@@ -5,9 +6,10 @@
    <?php foreach ($disciplines as $discipline): ?>
       <tr>
          <td><?= $discipline->id ?></td>
-         <td><?= htmlspecialchars($discipline->name) ?></td>
+         <td><?= $discipline->name ?></td>
          <td>
             <form method="post" style="display:inline">
+               <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
                <input type="hidden" name="action" value="delete">
                <input type="hidden" name="id" value="<?= $discipline->id ?>">
                <button>Удалить</button>
@@ -19,6 +21,7 @@
 
 <h3>Добавить дисциплину</h3>
 <form method="post">
+   <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
    <input type="hidden" name="action" value="add">
    <label>Название <input type="text" name="name" required></label>
    <button>Добавить</button>
@@ -26,6 +29,7 @@
 
 <h3>Изменить дисциплину</h3>
 <form method="post">
+   <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
    <input type="hidden" name="action" value="edit">
    <label>id <input type="number" name="id" required></label>
    <label>Название <input type="text" name="name" required></label>

@@ -1,3 +1,4 @@
+<?php $csrf = app()->auth::generateCSRF(); ?>
 <h2>Успеваемость</h2>
 <h3><?= $message ?? '' ?></h3>
 
@@ -7,7 +8,7 @@
          <option value="">Все</option>
          <?php foreach ($groups as $group): ?>
             <option value="<?= $group->id ?>" <?= $group->id == $group_id ? 'selected' : '' ?>>
-               <?= htmlspecialchars($group->name) ?>
+               <?= $group->name ?>
             </option>
          <?php endforeach; ?>
       </select>
@@ -17,7 +18,7 @@
          <option value="">Все</option>
          <?php foreach ($students as $student): ?>
             <option value="<?= $student->id ?>" <?= $student->id == $student_id ? 'selected' : '' ?>>
-               <?= htmlspecialchars($student->last_name . ' ' . $student->first_name) ?>
+               <?= $student->last_name . ' ' . $student->first_name ?>
             </option>
          <?php endforeach; ?>
       </select>
@@ -30,15 +31,16 @@
    <?php foreach ($items as $item): ?>
       <tr>
          <td><?= $item->id ?></td>
-         <td><?= htmlspecialchars($item->student->last_name . ' ' . $item->student->first_name) ?></td>
+         <td><?= $item->student->last_name . ' ' . $item->student->first_name ?></td>
          <td>
-            <?= htmlspecialchars($item->groupDiscipline->group->name ?? '') ?> /
-            <?= htmlspecialchars($item->groupDiscipline->discipline->name ?? '') ?>
+            <?= $item->groupDiscipline->group->name ?? '' ?> /
+            <?= $item->groupDiscipline->discipline->name ?? '' ?>
          </td>
          <td><?= $item->grade ?></td>
          <td><?= $item->date ?></td>
          <td>
             <form method="post" style="display:inline">
+               <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
                <input type="hidden" name="action" value="delete">
                <input type="hidden" name="id" value="<?= $item->id ?>">
                <button>Удалить</button>
@@ -50,12 +52,13 @@
 
 <h3>Поставить оценку</h3>
 <form method="post">
+   <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
    <input type="hidden" name="action" value="add">
    <label>Студент
       <select name="student_id" required>
          <?php foreach ($students as $student): ?>
             <option value="<?= $student->id ?>">
-               <?= htmlspecialchars($student->last_name . ' ' . $student->first_name) ?>
+               <?= $student->last_name . ' ' . $student->first_name ?>
             </option>
          <?php endforeach; ?>
       </select>
@@ -64,7 +67,7 @@
       <select name="group_discipline_id" required>
          <?php foreach ($groupDisciplines as $gd): ?>
             <option value="<?= $gd->id ?>">
-               <?= htmlspecialchars(($gd->group->name ?? '') . ' — ' . ($gd->discipline->name ?? '')) ?>
+               <?= ($gd->group->name ?? '') . ' — ' . ($gd->discipline->name ?? '') ?>
             </option>
          <?php endforeach; ?>
       </select>

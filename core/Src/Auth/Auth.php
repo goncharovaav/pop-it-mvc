@@ -51,6 +51,18 @@ class Auth
        return false;
    }
 
+   //Генерация нового токена для CSRF
+   public static function generateCSRF(): string
+   {
+       //Если токен для текущей сессии уже создан, возвращаем его
+       if ($token = Session::get('csrf_token')) {
+           return $token;
+       }
+       $token = md5(time());
+       Session::set('csrf_token', $token);
+       return $token;
+   }
+
    //Выход текущего пользователя
    public static function logout(): bool
    {

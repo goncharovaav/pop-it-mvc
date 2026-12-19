@@ -1,9 +1,10 @@
+<?php $csrf = app()->auth::generateCSRF(); ?>
 <h2>Дисциплины группы</h2>
 <h3><?= $message ?? '' ?></h3>
 
 <form method="get">
-   <label>Курс <input type="number" name="course" value="<?= htmlspecialchars($course) ?>"></label>
-   <label>Семестр <input type="number" name="semester" value="<?= htmlspecialchars($semester) ?>"></label>
+   <label>Курс <input type="number" name="course" value="<?= $course ?>"></label>
+   <label>Семестр <input type="number" name="semester" value="<?= $semester ?>"></label>
    <button>Показать</button>
 </form>
 
@@ -12,14 +13,15 @@
    <?php foreach ($items as $item): ?>
       <tr>
          <td><?= $item->id ?></td>
-         <td><?= htmlspecialchars($item->group->name ?? '') ?></td>
-         <td><?= htmlspecialchars($item->discipline->name ?? '') ?></td>
+         <td><?= $item->group->name ?? '' ?></td>
+         <td><?= $item->discipline->name ?? '' ?></td>
          <td><?= $item->course ?></td>
          <td><?= $item->semester ?></td>
          <td><?= $item->total_hours ?></td>
-         <td><?= htmlspecialchars($item->control_type) ?></td>
+         <td><?= $item->control_type ?></td>
          <td>
             <form method="post" style="display:inline">
+               <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
                <input type="hidden" name="action" value="delete">
                <input type="hidden" name="id" value="<?= $item->id ?>">
                <button>Удалить</button>
@@ -31,18 +33,19 @@
 
 <h3>Прикрепить дисциплину к группе</h3>
 <form method="post">
+   <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
    <input type="hidden" name="action" value="add">
    <label>Группа
       <select name="group_id" required>
          <?php foreach ($groups as $group): ?>
-            <option value="<?= $group->id ?>"><?= htmlspecialchars($group->name) ?></option>
+            <option value="<?= $group->id ?>"><?= $group->name ?></option>
          <?php endforeach; ?>
       </select>
    </label>
    <label>Дисциплина
       <select name="discipline_id" required>
          <?php foreach ($disciplines as $discipline): ?>
-            <option value="<?= $discipline->id ?>"><?= htmlspecialchars($discipline->name) ?></option>
+            <option value="<?= $discipline->id ?>"><?= $discipline->name ?></option>
          <?php endforeach; ?>
       </select>
    </label>

@@ -5,9 +5,9 @@
    <?php foreach ($users as $user): ?>
       <tr>
          <td><?= $user->id ?></td>
-         <td><?= htmlspecialchars($user->name) ?></td>
-         <td><?= htmlspecialchars($user->login) ?></td>
-         <td><?= htmlspecialchars($user->role) ?></td>
+         <td><?= $user->name ?></td>
+         <td><?= $user->login ?></td>
+         <td><?= $user->role ?></td>
       </tr>
    <?php endforeach; ?>
 </table>

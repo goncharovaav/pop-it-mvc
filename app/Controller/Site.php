@@ -6,6 +6,7 @@ use Model\Post;
 use Model\User;
 use Src\Auth\Auth;
 use Src\Request;
+use Src\Validator\Validator;
 use Src\View;
 
 class Site
@@ -23,32 +24,27 @@ class Site
 
    public function signup(Request $request): string
    {
-       if ($request->method === 'GET') {
-           return new View('site.signup');
-       }
+       if ($request->method === 'POST') {
 
-       $data = $request->all();
-       $errors = [];
-       if (empty($data['name'])) {
-           $errors[] = 'Укажите имя';
-       }
-       if (empty($data['login']) || mb_strlen($data['login']) < 3) {
-           $errors[] = 'Логин должен быть не короче 3 символов';
-       } elseif (User::where('login', $data['login'])->exists()) {
-           $errors[] = 'Такой логин уже существует';
-       }
-       if (empty($data['password']) || mb_strlen($data['password']) < 4) {
-           $errors[] = 'Пароль должен быть не короче 4 символов';
-       }
-       if ($errors) {
-           return new View('site.signup', ['message' => implode('. ', $errors)]);
-       }
+           $validator = new Validator($request->all(), [
+               'name' => ['required'],
+               'login' => ['required', 'unique:users,login'],
+               'password' => ['required']
+           ], [
+               'required' => 'Поле :field пусто',
+               'unique' => 'Поле :field должно быть уникально'
+           ]);
 
-       $data['role'] = $data['role'] ?? 'employee';
-       if (User::create($data)) {
-           app()->route->redirect('/users');
+           if ($validator->fails()) {
+               return new View('site.signup',
+                   ['message' => json_encode($validator->errors(), JSON_UNESCAPED_UNICODE)]);
+           }
+
+           if (User::create($request->all())) {
+               app()->route->redirect('/login');
+           }
        }
-       return new View('site.signup', ['message' => 'Не удалось добавить пользователя']);
+       return new View('site.signup');
    }
 
    public function login(Request $request): string

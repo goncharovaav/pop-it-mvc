@@ -73,6 +73,9 @@ class Dean
        }
 
        $query = GroupDiscipline::query();
+       if (!empty($data['group_id'])) {
+           $query->where('group_id', $data['group_id']);
+       }
        if (!empty($data['course'])) {
            $query->where('course', $data['course']);
        }
@@ -84,6 +87,7 @@ class Dean
            'items' => $query->get(),
            'groups' => Group::all(),
            'disciplines' => Discipline::all(),
+           'group_id' => $data['group_id'] ?? '',
            'course' => $data['course'] ?? '',
            'semester' => $data['semester'] ?? '',
            'message' => $message
@@ -118,6 +122,9 @@ class Dean
                $q->where('group_id', $data['group_id']);
            });
        }
+       if (!empty($data['group_discipline_id'])) {
+           $query->where('group_discipline_id', $data['group_discipline_id']);
+       }
        if (!empty($data['student_id'])) {
            $query->where('student_id', $data['student_id']);
        }
@@ -129,6 +136,7 @@ class Dean
            'groups' => Group::all(),
            'student_id' => $data['student_id'] ?? '',
            'group_id' => $data['group_id'] ?? '',
+           'group_discipline_id' => $data['group_discipline_id'] ?? '',
            'message' => $message
        ]);
    }

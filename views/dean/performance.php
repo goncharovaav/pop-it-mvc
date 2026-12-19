@@ -13,6 +13,16 @@
          <?php endforeach; ?>
       </select>
    </label>
+   <label>Дисциплина
+      <select name="group_discipline_id">
+         <option value="">Все</option>
+         <?php foreach ($groupDisciplines as $gd): ?>
+            <option value="<?= $gd->id ?>" <?= $gd->id == $group_discipline_id ? 'selected' : '' ?>>
+               <?= ($gd->group->name ?? '') . ' — ' . ($gd->discipline->name ?? '') ?>
+            </option>
+         <?php endforeach; ?>
+      </select>
+   </label>
    <label>Студент
       <select name="student_id">
          <option value="">Все</option>
@@ -27,7 +37,7 @@
 </form>
 
 <table border="1" cellpadding="5">
-   <tr><th>id</th><th>Студент</th><th>Группа-дисциплина</th><th>Оценка</th><th>Дата</th><th>Действие</th></tr>
+   <tr><th>id</th><th>Студент</th><th>Группа-дисциплина</th><th>Часы</th><th>Контроль</th><th>Оценка</th><th>Дата</th><th>Действие</th></tr>
    <?php foreach ($items as $item): ?>
       <tr>
          <td><?= $item->id ?></td>
@@ -36,6 +46,8 @@
             <?= $item->groupDiscipline->group->name ?? '' ?> /
             <?= $item->groupDiscipline->discipline->name ?? '' ?>
          </td>
+         <td><?= $item->groupDiscipline->total_hours ?? '' ?></td>
+         <td><?= $item->groupDiscipline->control_type ?? '' ?></td>
          <td><?= $item->grade ?></td>
          <td><?= $item->date ?></td>
          <td>

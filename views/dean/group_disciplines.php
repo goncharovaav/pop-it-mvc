@@ -3,6 +3,16 @@
 <h3><?= $message ?? '' ?></h3>
 
 <form method="get">
+   <label>Группа
+      <select name="group_id">
+         <option value="">Все</option>
+         <?php foreach ($groups as $group): ?>
+            <option value="<?= $group->id ?>" <?= $group->id == $group_id ? 'selected' : '' ?>>
+               <?= $group->name ?>
+            </option>
+         <?php endforeach; ?>
+      </select>
+   </label>
    <label>Курс <input type="number" name="course" value="<?= $course ?>"></label>
    <label>Семестр <input type="number" name="semester" value="<?= $semester ?>"></label>
    <button>Показать</button>

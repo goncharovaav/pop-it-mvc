@@ -44,16 +44,16 @@ class Validator
            $args = isset($args) ? explode(',', $args) : [];
 
            //Соотносим имя валидатора с классом в массиве разрешенных валидаторов
-           $validatorClass = $this->validators[$validatorName];
-           if (!class_exists($validatorClass)) {
+           $validatorClass = $this->validators[$validatorName] ?? null;
+           if (!$validatorClass || !class_exists($validatorClass)) {
                continue;
            }
            //Создаем объект валидатора, передаем туда параметры
            $validator = new $validatorClass(
                $fieldName,
-               $this->fields[$fieldName],
+               $this->fields[$fieldName] ?? null,
                $args,
-               $this->messages[$validatorName]);
+               $this->messages[$validatorName] ?? null);
 
            //Если валидация не прошла, то добавляем ошибку в общий массив ошибок
            if (!$validator->rule()) {

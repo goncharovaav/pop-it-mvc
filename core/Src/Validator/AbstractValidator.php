@@ -23,7 +23,7 @@ abstract class AbstractValidator
        $this->message = $message ?? $this->message;
 
        $this->messageKeys = [
-           ":value" => $this->value,
+           ":value" => is_scalar($this->value) ? (string)$this->value : '',
            ":field" => $this->field
        ];
    }

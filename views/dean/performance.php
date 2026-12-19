@@ -85,6 +85,6 @@
       </select>
    </label>
    <label>Оценка <input type="number" name="grade" min="2" max="5" required></label>
-   <label>Дата <input type="date" name="date"></label>
+   <label>Дата <input type="date" name="date" required></label>
    <button>Добавить</button>
 </form>

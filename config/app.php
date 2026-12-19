@@ -11,7 +11,11 @@ return [
    ],
    'validators' => [
        'required' => \Validators\RequireValidator::class,
-       'unique' => \Validators\UniqueValidator::class
+       'unique' => \Validators\UniqueValidator::class,
+       'numeric' => \Validators\NumberValidator::class,
+       'range' => \Validators\RangeValidator::class,
+       'date' => \Validators\DateValidator::class,
+       'image' => \Validators\ImageValidator::class,
    ],
    'routeAppMiddleware' => [
        'csrf' => \Middlewares\CSRFMiddleware::class,
